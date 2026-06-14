@@ -1,21 +1,41 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class PlayerController : MonoBehaviour
+[RequireComponent(typeof(SpriteRenderer))]
+public class PlayerController : MonoBehaviour, IDamageable
 {
-    [SerializeField] private float _moveSpeed = 5f;
+    [SerializeField] private PlayerData _data;
+    [SerializeField] private Sprite[]   _sprites;  // length 2
 
-    private Rigidbody2D _rb;
-    private Vector2 _moveInput;
+    private Rigidbody2D    _rb;
+    private SpriteRenderer _sr;
+    private Vector2        _moveInput;
+
+    private int   _currentHp;
+    private bool  _isInvincible;
+    private float _invincibleTimer;
+    private float _damageTimer;
+
+    private int   _animFrame;
+    private float _animTimer;
+
+    public int   MaxHP        => _data.MaxHp;
+    public int   CurrentHP    => _currentHp;
+    public bool  IsAlive      => _currentHp > 0;
+    public float MoveSpeed    => _data.MoveSpeed;
+    public float PickupRadius => _data.PickupRadius;
 
     private void Awake()
     {
-        TryGetComponent(out _rb);
+        if (!TryGetComponent(out _rb)) Debug.LogError("[PlayerController] Missing Rigidbody2D", this);
+        if (!TryGetComponent(out _sr)) Debug.LogError("[PlayerController] Missing SpriteRenderer", this);
+        _currentHp = _data.MaxHp;
     }
 
     private void Update()
     {
-        if (GameManager.Instance.State == GameState.Playing && !GameManager.Instance.IsPaused)
+        if (GameManager.Instance.State == GameState.Playing)
         {
             _moveInput = new Vector2(
                 Input.GetAxisRaw("Horizontal"),
@@ -33,11 +53,68 @@ public class PlayerController : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Alpha2)) OnCardSelected(1);
             if (Input.GetKeyDown(KeyCode.Alpha3)) OnCardSelected(2);
         }
+
+        if (_isInvincible)
+        {
+            _invincibleTimer -= Time.deltaTime;
+            if (_invincibleTimer <= 0f) _isInvincible = false;
+        }
+
+        bool isMoving = _moveInput != Vector2.zero;
+        if (isMoving)
+        {
+            _animTimer -= Time.deltaTime;
+            if (_animTimer <= 0f)
+            {
+                _animFrame = 1 - _animFrame;
+                _animTimer = _data.AnimInterval;
+                _sr.sprite = _sprites[_animFrame];
+            }
+        }
+        else
+        {
+            _animFrame = 0;
+            _animTimer = 0f;
+            _sr.sprite = _sprites[0];
+        }
     }
 
     private void FixedUpdate()
     {
-        _rb.linearVelocity = _moveInput * _moveSpeed;
+        _rb.linearVelocity = _moveInput * _data.MoveSpeed;
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (_isInvincible || !other.CompareTag(Tags.Enemy)) return;
+
+        _damageTimer -= Time.fixedDeltaTime;
+        if (_damageTimer > 0f) return;
+
+        TakeDamage(_data.ContactDamage);
+        _damageTimer = _data.ContactDamageInterval;
+    }
+
+    public void TakeDamage(int amount)
+    {
+        if (_isInvincible) return;
+
+        _currentHp      -= amount;
+        _isInvincible    = true;
+        _invincibleTimer = _data.InvincibleTime;
+
+        StartCoroutine(HitFlashRoutine());
+        CameraShaker.Instance?.ShakeOnce();
+
+        if (_currentHp <= 0)
+            GameManager.Instance.ChangeState(GameState.GameOver);
+    }
+
+    private IEnumerator HitFlashRoutine()
+    {
+        _sr.color = Color.red;
+        yield return new WaitForSeconds(_data.HitFlashDuration);
+        _sr.color = Color.white;
     }
 
     private void OnCardSelected(int index) { }

@@ -1,0 +1,53 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class GameManager : Singleton<GameManager>
+{
+    [SerializeField] private float _gameDuration = 180f;
+
+    public GameState State { get; private set; }
+    public bool IsPaused { get; private set; }
+    public float ElapsedTime { get; private set; }
+
+    protected override void Awake()
+    {
+        base.Awake();
+        if (Instance != this) return;
+        ChangeState(GameState.Title);
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape) && State == GameState.Playing)
+            TogglePause();
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            if (State == GameState.Title)
+                ChangeState(GameState.Playing);
+            else if (State == GameState.GameOver || State == GameState.Clear)
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        if (State == GameState.Playing && !IsPaused)
+        {
+            ElapsedTime += Time.deltaTime;
+            if (ElapsedTime >= _gameDuration)
+                ChangeState(GameState.Clear);
+        }
+    }
+
+    public void ChangeState(GameState next)
+    {
+        if (State == next) return;
+        State = next;
+        IsPaused = false;
+        Time.timeScale = next == GameState.LevelUpPaused ? 0f : 1f;
+    }
+
+    public void TogglePause()
+    {
+        IsPaused = !IsPaused;
+        Time.timeScale = IsPaused ? 0f : 1f;
+    }
+}

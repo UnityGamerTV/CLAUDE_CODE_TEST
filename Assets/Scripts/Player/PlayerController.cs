@@ -35,6 +35,14 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     private void Update()
     {
+        HandleMovementInput();
+        HandleLevelUpInput();
+        TickInvincible();
+        UpdateAnimation();
+    }
+
+    private void HandleMovementInput()
+    {
         if (GameManager.Instance.State == GameState.Playing)
         {
             _moveInput = new Vector2(
@@ -46,20 +54,27 @@ public class PlayerController : MonoBehaviour, IDamageable
         {
             _moveInput = Vector2.zero;
         }
+    }
 
-        if (GameManager.Instance.State == GameState.LevelUpPaused)
-        {
-            if (Input.GetKeyDown(KeyCode.Alpha1)) OnCardSelected(0);
-            if (Input.GetKeyDown(KeyCode.Alpha2)) OnCardSelected(1);
-            if (Input.GetKeyDown(KeyCode.Alpha3)) OnCardSelected(2);
-        }
+    private void HandleLevelUpInput()
+    {
+        if (GameManager.Instance.State != GameState.LevelUpPaused) return;
 
-        if (_isInvincible)
-        {
-            _invincibleTimer -= Time.deltaTime;
-            if (_invincibleTimer <= 0f) _isInvincible = false;
-        }
+        if (Input.GetKeyDown(KeyCode.Alpha1)) OnCardSelected(0);
+        if (Input.GetKeyDown(KeyCode.Alpha2)) OnCardSelected(1);
+        if (Input.GetKeyDown(KeyCode.Alpha3)) OnCardSelected(2);
+    }
 
+    private void TickInvincible()
+    {
+        if (!_isInvincible) return;
+
+        _invincibleTimer -= Time.deltaTime;
+        if (_invincibleTimer <= 0f) _isInvincible = false;
+    }
+
+    private void UpdateAnimation()
+    {
         bool isMoving = _moveInput != Vector2.zero;
         if (isMoving)
         {
@@ -77,6 +92,9 @@ public class PlayerController : MonoBehaviour, IDamageable
             _animTimer = 0f;
             _sr.sprite = _sprites[0];
         }
+
+        if (_moveInput.x < 0f)      _sr.flipX = true;
+        else if (_moveInput.x > 0f) _sr.flipX = false;
     }
 
     private void FixedUpdate()

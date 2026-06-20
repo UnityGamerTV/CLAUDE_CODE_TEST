@@ -399,6 +399,8 @@ GameObject:
   - component: {fileID: 973310908}
   - component: {fileID: 973310907}
   - component: {fileID: 973310909}
+  - component: {fileID: 973310910}
+  - component: {fileID: 973310911}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -453,6 +455,34 @@ MonoBehaviour:
   _chunkSize: 16
   _viewRadius: 1
   _cam: {fileID: 519420031}
+--- !u!114 &973310910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 973310906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f2dbd46daa04f545a35faad443a908b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemyPrefab: {fileID: 8818812707427380786, guid: 3f154cbc3303986448c82037a429053d, type: 3}
+  _spawnerData: {fileID: 11400000, guid: c776e294a557a0b428e6fabd0a37a657, type: 2}
+  _cam: {fileID: 519420031}
+--- !u!114 &973310911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 973310906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27047034d40049842ade13372716baaf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _spawnCount: 3
 --- !u!1 &1543501396
 GameObject:
   m_ObjectHideFlags: 0
@@ -575,7 +605,7 @@ GameObject:
   - component: {fileID: 2038025288}
   m_Layer: 6
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

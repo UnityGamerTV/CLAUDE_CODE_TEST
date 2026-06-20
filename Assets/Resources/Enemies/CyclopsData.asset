@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04f069bb7c8485d43a70f19f8d6b2628, type: 3}
+  m_Name: CyclopsData
+  m_EditorClassIdentifier: 
+  _maxHP: 40
+  _moveSpeed: 1.6
+  _attackPower: 12
+  _dropExp: 3
+  _sprites:
+  - {fileID: -3397209764660123113, guid: 6a4c8c2e30c531e42a13ae65cddc58de, type: 3}
+  - {fileID: -1101769457, guid: 6a4c8c2e30c531e42a13ae65cddc58de, type: 3}
+  _animInterval: 0.2
+  _contactDamageInterval: 0.5

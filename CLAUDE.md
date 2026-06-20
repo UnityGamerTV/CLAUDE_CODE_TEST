@@ -48,8 +48,7 @@ Assets/
 │  ├─ Weapon/
 │  ├─ Pickup/
 │  ├─ Upgrade/
-│  ├─ UI/
-│  └─ Editor/         ← 에디터 전용 도구(WaveDebuggerWindow 등), 빌드 미포함
+│  └─ UI/
 ├─ Resources/            Enemies/  Weapons/  Upgrades/   (SO 카탈로그 — Resources.LoadAll)
 └─ Scenes/               Main.unity
 ```

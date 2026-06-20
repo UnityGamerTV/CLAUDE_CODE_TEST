@@ -33,7 +33,12 @@ public class ChunkManager : Singleton<ChunkManager>
     private void LateUpdate()
     {
         Vector2Int center = WorldToChunk(_cam.transform.position);
+        LoadChunksInView(center);
+        ReleaseOutOfViewChunks(center);
+    }
 
+    private void LoadChunksInView(Vector2Int center)
+    {
         for (int cy = center.y - _viewRadius; cy <= center.y + _viewRadius; cy++)
         {
             for (int cx = center.x - _viewRadius; cx <= center.x + _viewRadius; cx++)
@@ -46,7 +51,10 @@ public class ChunkManager : Singleton<ChunkManager>
                 _active[coord] = chunk;
             }
         }
+    }
 
+    private void ReleaseOutOfViewChunks(Vector2Int center)
+    {
         _toRelease.Clear();
         foreach (var coord in _active.Keys)
         {

@@ -10,6 +10,7 @@ public class EnemyData : ScriptableObject
     [SerializeField] private Sprite[] _sprites;
     [SerializeField] private float    _animInterval          = 0.2f;
     [SerializeField] private float    _contactDamageInterval = 0.5f;
+    [SerializeField] private float    _hitFlashDuration      = 0.1f;
 
     public int      MaxHP                 => _maxHP;
     public float    MoveSpeed             => _moveSpeed;
@@ -18,4 +19,5 @@ public class EnemyData : ScriptableObject
     public Sprite[] Sprites               => _sprites;
     public float    AnimInterval          => _animInterval;
     public float    ContactDamageInterval => _contactDamageInterval;
+    public float    HitFlashDuration      => _hitFlashDuration;
 }

@@ -213,11 +213,19 @@ EnemyData   : maxHP(int), moveSpeed(float), attackPower(int), dropExp(int),
 // Resources/Weapons — §5
 WeaponData  : displayName(string), damage(int), cooldown(float), range(float),
               projectileCount(int), projectileSpeed(float), prefab(GameObject),
-              stageSprites(Sprite[])           // 강화 단계별 스프라이트 (단검·도끼=3, 창=1)
+              stageSprites(Sprite[]),
+              // 강화 수치 (단검·도끼)
+              projectileLifetime(float), upgradeDamageRate(float), upgradeCooldownRate(float), cooldownFloor(float),
+              // 도끼 전용
+              pivotAngularSpeed(float), selfSpinSpeed(float),
+              // 창 전용
+              orbitRadius(float), orbitDuration(float), orbitAngularSpeed(float), homingTurnRate(float)
 //   · 도끼 회전 개수 = projectileCount 초기값(3). ExtraProjectile 강화는 단검 전용(도끼·창 projectileCount 불변).
 //   · projectileSpeed = 투사체 속도(u/s). 창=유도 투사체라 사용.
 //   · stageSprites = IWeapon.Level로 단계 선택(Lv1~2→[0]·3~4→[1]·5+→[2]). 창은 강화 없어 [0] 고정.
 //   · displayName = 강화 카드의 "{무기명}" 표기 소스.
+//   · pivotAngularSpeed = 도끼 피봇 공전 속도(deg/sec). selfSpinSpeed = 도끼 자전 속도(deg/sec).
+//   · orbitRadius = 창 대기 반경(u). orbitDuration = 창 대기 시간(sec). orbitAngularSpeed = 창 대기 공전 속도(deg/sec). homingTurnRate = 창 최대 선회율(deg/sec).
 
 // Resources/Upgrades — §7  (Resources.LoadAll<UpgradeData>("Upgrades"))
 UpgradeData : category(UpgradeCategory: NewWeapon/WeaponBuff/StatBuff),

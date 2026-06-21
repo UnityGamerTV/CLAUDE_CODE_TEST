@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -41,6 +42,7 @@ public class EnemyController : MonoBehaviour, IDamageable
 
     private void Update()
     {
+        if (GameManager.Instance.State != GameState.Playing) return;
         if (_playerTransform == null) return;
 
         UpdateMoveDir();
@@ -89,6 +91,7 @@ public class EnemyController : MonoBehaviour, IDamageable
 
     private void OnTriggerStay2D(Collider2D other)
     {
+        if (GameManager.Instance.State != GameState.Playing) return;
         if (!other.CompareTag(Tags.Player)) return;
 
         _damageTimer -= Time.fixedDeltaTime;
@@ -104,11 +107,20 @@ public class EnemyController : MonoBehaviour, IDamageable
         _currentHp -= amount;
         if (_currentHp <= 0)
             Die();
+        else
+            StartCoroutine(HitFlashRoutine());
     }
 
     private void Die()
     {
         // TODO: §6 Pickup 구현 후 EXP gem _data.DropExp개 드랍 연결
         EnemySpawner.Instance.Return(this);
+    }
+
+    private IEnumerator HitFlashRoutine()
+    {
+        _sr.color = Color.red;
+        yield return new WaitForSeconds(_data.HitFlashDuration);
+        _sr.color = Color.white;
     }
 }

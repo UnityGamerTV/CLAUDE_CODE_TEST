@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour, IDamageable
     [SerializeField] private PlayerData _data;
     [SerializeField] private Sprite[]   _sprites;  // length 2
 
+    private PlayerWeapons  _weapons;
     private Rigidbody2D    _rb;
     private SpriteRenderer _sr;
     private Vector2        _moveInput;
@@ -20,16 +21,24 @@ public class PlayerController : MonoBehaviour, IDamageable
     private int   _animFrame;
     private float _animTimer;
 
-    public int   MaxHP        => _data.MaxHp;
-    public int   CurrentHP    => _currentHp;
-    public bool  IsAlive      => _currentHp > 0;
-    public float MoveSpeed    => _data.MoveSpeed;
-    public float PickupRadius => _data.PickupRadius;
+    public PlayerWeapons Weapons      => _weapons;
+    public int           MaxHP        => _data.MaxHp;
+    public int           CurrentHP    => _currentHp;
+    public bool          IsAlive      => _currentHp > 0;
+    public float         MoveSpeed    => _data.MoveSpeed;
+    public float         PickupRadius => _data.PickupRadius;
+    public int           CurrentLevel => 1;
+    public int           CurrentExp   => 0;
+    public int           ExpToNext    => 100;
+
+    public void AddExp(int amount)                      { }
+    public void ApplyStat(StatKind type, float amount)  { }
 
     private void Awake()
     {
         if (!TryGetComponent(out _rb)) Debug.LogError("[PlayerController] Missing Rigidbody2D", this);
         if (!TryGetComponent(out _sr)) Debug.LogError("[PlayerController] Missing SpriteRenderer", this);
+        if (!TryGetComponent(out _weapons)) Debug.LogError("[PlayerController] Missing PlayerWeapons", this);
         _currentHp = _data.MaxHp;
     }
 

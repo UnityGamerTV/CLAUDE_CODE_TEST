@@ -603,6 +603,7 @@ GameObject:
   - component: {fileID: 2038025285}
   - component: {fileID: 2038025289}
   - component: {fileID: 2038025288}
+  - component: {fileID: 2038025290}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -759,6 +760,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &2038025290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2038025284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bddfc75583d2dbb4ba86f47870e08c94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _knifeData: {fileID: 11400000, guid: ab79e5b6c0ee972419c5ffe52413eb9d, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

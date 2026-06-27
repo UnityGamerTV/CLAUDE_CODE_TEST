@@ -401,6 +401,7 @@ GameObject:
   - component: {fileID: 973310909}
   - component: {fileID: 973310910}
   - component: {fileID: 973310911}
+  - component: {fileID: 973310912}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -483,6 +484,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _spawnCount: 3
+--- !u!114 &973310912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 973310906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f5664db25fd7041b3da46a5c9208f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _gemPrefab: {fileID: 1833549219833873272, guid: de03bf6bef5d9b142b2b21e3f5fb6a04, type: 3}
 --- !u!1 &1543501396
 GameObject:
   m_ObjectHideFlags: 0
@@ -772,7 +786,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bddfc75583d2dbb4ba86f47870e08c94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _knifeData: {fileID: 11400000, guid: ab79e5b6c0ee972419c5ffe52413eb9d, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

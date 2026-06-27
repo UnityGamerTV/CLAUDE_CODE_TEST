@@ -17,7 +17,8 @@ Assets/
 │  ├─ Weapon/
 │  ├─ Pickup/
 │  ├─ Upgrade/
-│  └─ UI/
+│  ├─ UI/
+│  └─ Editor/         ← 에디터 전용 도구(WaveDebuggerWindow 등), 빌드 미포함
 ├─ Resources/          ← SO 카탈로그 (런타임 Resources.LoadAll, 인스펙터 드래그 X)
 │  ├─ Enemies/      ← EnemyData 자산
 │  ├─ Weapons/      ← WeaponData 자산
@@ -31,7 +32,7 @@ Assets/
 ## 씬 초기 구성 (Main.unity — 본인이 에디터에서 배치)
 강의 시작 시 씬에 있어야 할 오브젝트(코드 아님, 에디터 작업):
 - **Player** (스프라이트 + Rigidbody2D + 트리거 콜라이더, `Player` 레이어)
-- **Main Camera** (Orthographic, size 6, Z -10) + **Cinemachine Virtual Camera**(Follow=Player)
+- **Main Camera** (Orthographic, size 9.4, Z -10) + **Cinemachine Virtual Camera**(Follow=Player)
 - **무한 바닥** (타일 SpriteRenderer, Draw Mode=Tiled, 카메라 자식 — §3)
 - **Managers** (빈 GameObject 1개에 `GameManager`·`EnemySpawner`·`BossSpawner` 부착)
 - **Canvas** (HUD/레벨업/보스HP/결과/인트로 컨테이너 — §9·§11)

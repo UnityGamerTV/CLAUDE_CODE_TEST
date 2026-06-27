@@ -113,7 +113,8 @@ public class EnemyController : MonoBehaviour, IDamageable
 
     private void Die()
     {
-        // TODO: §6 Pickup 구현 후 EXP gem _data.DropExp개 드랍 연결
+        for (int i = 0; i < _data.DropExp; i++)
+            PickupManager.Instance.Spawn(transform.position, 1);
         EnemySpawner.Instance.Return(this);
     }
 

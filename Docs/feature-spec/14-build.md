@@ -5,7 +5,7 @@
 
 ## 타깃
 - 플랫폼: PC **Windows (StandaloneWindows64)**. (Mac/Linux·모바일·웹은 비스코프)
-- 해상도: **1920×1080 (16:9)** — §3 그대로. Player Settings 기본 해상도.
+- 해상도: **1080×1920 (9:16)** — §3 그대로. Player Settings 기본 해상도.
 
 ## Build Settings (에디터 — 본인)
 - `File ▸ Build Settings ▸ Platform = Windows`.
@@ -14,7 +14,7 @@
 
 ## Player Settings (체크)
 - Product Name · Company Name · 아이콘.
-- 기본 해상도 1920×1080, **Windowed**(시연·녹화 기준).
+- 기본 해상도 1080×1920, **Windowed**(시연·녹화 기준).
 - (선택) 시작 시 Resolution Dialog 비활성.
 
 ## 빌드 에러 처리

@@ -23,14 +23,14 @@
 - **카메라 쉐이크**(플레이어 피격·보스 등장, game-design §7 톤&비주얼): **Cinemachine Impulse**로 구현(4-10 폴리싱). 커스텀 쉐이크 코드 짜지 말 것.
 
 ## 해상도 · 화면
-- **타깃 해상도: 1920×1080 (16:9)** — 강의 녹화·시연 기준. Game 뷰도 16:9 고정.
-- 종횡비는 **16:9 가정** (다른 비율 대응·레터박스는 비스코프).
-- 카메라 Orthographic `size 9.4` → 16:9에서 세로 약 18.75 / 가로 약 33.3 units 시야.
-- **UI Canvas Scaler**: `Scale With Screen Size`, Reference Resolution **1920×1080**, Match **0.5** (§9 UI).
+- **타깃 해상도: 1080×1920 (9:16, 세로)** — 실제 빌드 기준. Game 뷰도 9:16 고정.
+- 종횡비는 **9:16 가정** (다른 비율 대응·레터박스는 비스코프).
+- 카메라 Orthographic `size 9.4` → 9:16에서 세로 약 18.75 / 가로 약 10.6 units 시야.
+- **UI Canvas Scaler**: `Scale With Screen Size`, Match **0.5** — **캔버스별 Reference Resolution은 §9 UI 참고** (HUD 640×360 / UpgradeUI 1920×1080, 실제 씬 기준).
 - **스프라이트 PPU: 64** — 에셋은 **64×64 px**(16×16 원본의 4배 업스케일본, 1080p 시연 기준) → 타일·캐릭터 1개 = **1 unit**. 모든 스프라이트 Import에서 PPU 64 통일. 유닛 기반 수치(사거리·반경·거리)는 이 기준의 시작값 — 플레이테스트로 보정.
 - **캐릭터 6종(player·rat·bat·cyclops·ghost·nec)은 2프레임 시트(128×64)**: Sprite Mode = **Multiple**, Grid **64×64**로 슬라이스. **걷기 = 2프레임 토글**(이동 중 0.2~0.3초 간격, 가벼운 공용 컴포넌트 1개), **대기·사망(디졸브) = 프레임[0]**. `EnemyData.sprite`에는 프레임[0]을 넣는다.
 - 픽셀아트라 Import 설정: **Filter Mode = Point (no filter)**, **Compression = None** (뭉개짐 방지). Pixel-Perfect Camera는 선택(깔끔하면 적용).
-- 창 모드: 개발·녹화는 windowed 1920×1080.
+- 창 모드: 개발·녹화는 windowed 1080×1920.
 
 ## 스폰과의 관계 (§8 연계)
 - 적 스폰 위치: 카메라 **뷰포트 밖** 무작위 가장자리 + 약간의 마진.

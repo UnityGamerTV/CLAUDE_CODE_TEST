@@ -27,12 +27,36 @@ public class PlayerController : MonoBehaviour, IDamageable
     public bool          IsAlive      => _currentHp > 0;
     public float         MoveSpeed    => _data.MoveSpeed;
     public float         PickupRadius => _data.PickupRadius;
-    public int           CurrentLevel => 1;
-    public int           CurrentExp   => 0;
-    public int           ExpToNext    => 100;
+    private int _currentLevel    = 1;
+    private int _currentLevelExp = 0;
 
-    public void AddExp(int amount)                      { }
+    public int CurrentLevel => _currentLevel;
+    public int CurrentExp   => _currentLevelExp;
+    public int ExpToNext    => GetExpToNext(_currentLevel);
+
+    public void AddExp(int amount)
+    {
+        _currentLevelExp += amount;
+        while (_currentLevelExp >= GetExpToNext(_currentLevel))
+        {
+            _currentLevelExp -= GetExpToNext(_currentLevel);
+            _currentLevel++;
+            Debug.Log($"[EXP] Level {_currentLevel}");
+            // TODO: §6 GameManager.ChangeState(GameState.LevelUpPaused)
+        }
+    }
+
     public void ApplyStat(StatKind type, float amount)  { }
+
+    private static int GetExpToNext(int level) => level switch
+    {
+        1 => 5,
+        2 => 7,
+        3 => 10,
+        4 => 13,
+        5 => 15,
+        _ => 5 * level - 10
+    };
 
     private void Awake()
     {

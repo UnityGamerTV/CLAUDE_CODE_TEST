@@ -127,10 +127,11 @@ public interface IDamageable
 ```csharp
 public interface IWeapon
 {
-    WeaponData Data  { get; }                   // 기본 수치는 SO에서
-    int        Level { get; }                   // 1 + 총 강화 횟수 (시작 1 = 무강화. 표시·stageSprites 선택용)
-    void Tick(float deltaTime);                 // 쿨다운 진행 + 조건 충족 시 자동 발사
-    void ApplyUpgrade(WeaponUpgradeType type);  // 해당 타입 스택 +1 (공식은 타입별 스택 기준 — §5 누적 공식)
+    WeaponData Data         { get; }                   // 기본 수치는 SO에서
+    int        Level        { get; }                   // 1 + 총 강화 횟수 (시작 1 = 무강화. 표시·stageSprites 선택용)
+    int        CurrentDamage { get; }                  // 현재 실제 공격력 (스택 반영) — HUD 폴링용 (§9)
+    void Tick(float deltaTime);                        // 쿨다운 진행 + 조건 충족 시 자동 발사
+    void ApplyUpgrade(WeaponUpgradeType type);         // 해당 타입 스택 +1 (공식은 타입별 스택 기준 — §5 누적 공식)
 }
 ```
 - 발사 입력 없음(자동). 타겟팅은 무기별로 다름(가장 가까운 적 / 회전 / 무작위).
@@ -208,7 +209,8 @@ void ApplyStat(StatKind type, float amount); // UpgradeService StatBuff 분기�
 ```csharp
 // Resources/Enemies — §4  (Resources.LoadAll<EnemyData>("Enemies"))
 EnemyData   : maxHP(int), moveSpeed(float), attackPower(int), dropExp(int),
-              sprites(Sprite[]), animInterval(float), contactDamageInterval(float)
+              sprites(Sprite[]), animInterval(float), contactDamageInterval(float),
+              hitFlashDuration(float)
 
 // Resources/Weapons — §5
 WeaponData  : displayName(string), damage(int), cooldown(float), range(float),
@@ -216,6 +218,8 @@ WeaponData  : displayName(string), damage(int), cooldown(float), range(float),
               stageSprites(Sprite[]),
               // 강화 수치 (단검·도끼)
               projectileLifetime(float), upgradeDamageRate(float), upgradeCooldownRate(float), cooldownFloor(float),
+              // 단검 전용
+              projectileSpreadOffset(float),
               // 도끼 전용
               pivotAngularSpeed(float), selfSpinSpeed(float),
               // 창 전용
@@ -224,6 +228,7 @@ WeaponData  : displayName(string), damage(int), cooldown(float), range(float),
 //   · projectileSpeed = 투사체 속도(u/s). 창=유도 투사체라 사용.
 //   · stageSprites = IWeapon.Level로 단계 선택(Lv1~2→[0]·3~4→[1]·5+→[2]). 창은 강화 없어 [0] 고정.
 //   · displayName = 강화 카드의 "{무기명}" 표기 소스.
+//   · projectileSpreadOffset = 단검 발사체 2발 이상일 때 진행 방향에 수직인 발사 위치 오프셋(유니트). 방향은 전부 동일(평행 발사), 발사 위치만 균등 분산.
 //   · pivotAngularSpeed = 도끼 피봇 공전 속도(deg/sec). selfSpinSpeed = 도끼 자전 속도(deg/sec).
 //   · orbitRadius = 창 대기 반경(u). orbitDuration = 창 대기 시간(sec). orbitAngularSpeed = 창 대기 공전 속도(deg/sec). homingTurnRate = 창 최대 선회율(deg/sec).
 
@@ -234,7 +239,18 @@ UpgradeData : category(UpgradeCategory: NewWeapon/WeaponBuff/StatBuff),
               weaponUpgradeType(WeaponUpgradeType), // WeaponBuff 전용 (Damage/Cooldown/ExtraProjectile)
               statType(StatKind),               // StatBuff 전용 (MaxHP/MoveSpeed/PickupRadius)
               amount(float)                     // 강화량: 0.2=+20%, 20=+20HP 등 (category·타입별 해석)
-```
+
+// Enemy/BossData — 보스 전용 SO. 카탈로그 로드 아님(§2) — BossController에 SerializeField로 직접 연결(보스 1종만 존재)
+BossData    : keepDistance(float), keepDistanceDeadzone(float),
+              boltDamage(int), boltSpeed(float), boltInterval(float), boltLifetime(float), boltSprite(Sprite),
+              summonInterval(float), summonMinCount(int), summonMaxCount(int), summonCap(int), summonRadius(float),
+              ghostData(EnemyData), boltPrefab(GameObject)
+//   · keepDistance/keepDistanceDeadzone = 보스가 플레이어와 유지하려는 거리(u)와 허용 오차. FixedUpdate에서 거리 차만큼 접근/후퇴.
+//   · boltDamage/boltSpeed/boltInterval/boltLifetime/boltSprite = 원거리 마법탄(EnemyProjectile) 발사 주기·수치.
+//   · summonInterval/summonMinCount/summonMaxCount/summonCap/summonRadius = 유령 소환 주기·마리수 범위·동시 생존 상한·소환 반경.
+//   · ghostData = 소환할 유령의 EnemyData. boltPrefab = 마법탄 프리팹(EnemyProjectile 부착, Kinematic RB2D 포함 — §6).
+//   · 보스의 기본 스탯(HP·이동속도·공격력·드랍EXP·스프라이트)은 BossData가 아니라 **별도 EnemyData**(§4, HP 500)를 BossController가 함께 참조 — 잡몹과 같은 IDamageable 계약 재사용.
+
 > **업그레이드 적용**: `UpgradeData`는 **데이터만**. 작은 `UpgradeService.Apply(UpgradeData u, PlayerController p)`가 `category`로 분기 —
 > `NewWeapon` → `p.Weapons.AddWeapon(u.targetWeapon)` · `WeaponBuff` → 해당 무기 `IWeapon.ApplyUpgrade(u.weaponUpgradeType)` · `StatBuff` → `p`의 `u.statType` 스탯에 `u.amount` 적용.
 > SO에 동작 박지 말 것 → **새 카테고리만 코드, 기존 카테고리 변형은 자산 추가만**.

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2d7cf60f23e5ab47af5521eea157175, type: 3}
+  m_Name: Upgrade_Spear
+  m_EditorClassIdentifier: 
+  _category: 0
+  _displayName: "\uCC3D \uD68D\uB4DD"
+  _description: "\uCC3D\uC744 \uD68D\uB4DD\uD569\uB2C8\uB2E4."
+  _icon: {fileID: 21300000, guid: a9f9e50c8b7c23c4a88f816dd22cf032, type: 3}
+  _targetWeapon: 2
+  _weaponUpgradeType: 0
+  _statType: 0
+  _amount: 0

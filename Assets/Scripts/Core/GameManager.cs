@@ -1,9 +1,12 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameManager : Singleton<GameManager>
 {
     [SerializeField] private float _gameDuration = 180f;
+
+    public event Action<GameState> OnStateChanged;
 
     public GameState State { get; private set; }
     public bool IsPaused { get; private set; }
@@ -43,6 +46,7 @@ public class GameManager : Singleton<GameManager>
         State = next;
         IsPaused = false;
         Time.timeScale = next == GameState.LevelUpPaused ? 0f : 1f;
+        OnStateChanged?.Invoke(next);
     }
 
     public void TogglePause()

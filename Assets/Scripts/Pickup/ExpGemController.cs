@@ -1,59 +1,50 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
 public class ExpGemController : MonoBehaviour, IPickup
 {
-    private const float MagnetSpeed = 18.8f;
+    [SerializeField] private float _magnetSpeed = 18.8f;
 
-    private Rigidbody2D      _rb;
-    private int              _expAmount;
-    private bool             _isMagnetized;
-    private Transform        _playerTransform;
-    private PlayerController _player;
+    private int       _expAmount;
+    private bool      _isMagnetized;
+    private Transform _playerTransform;
+    private float     _pickupRadius;
 
-    private void Awake()
-    {
-        _rb = GetComponent<Rigidbody2D>();
-    }
-
-    public void Init(Vector2 pos, int expAmount, Transform playerTransform, PlayerController player)
+    public void Init(Vector2 pos, int expAmount, Transform playerTransform, float pickupRadius)
     {
         transform.position = pos;
-        _expAmount         = expAmount;
-        _playerTransform   = playerTransform;
-        _player            = player;
-        _isMagnetized      = false;
+        _expAmount       = expAmount;
+        _playerTransform = playerTransform;
+        _pickupRadius    = pickupRadius;
+        _isMagnetized    = false;
     }
 
     private void Update()
     {
-        if (_isMagnetized || _playerTransform == null) return;
+        if (_playerTransform == null) return;
 
-        if (Vector2.Distance(transform.position, _playerTransform.position) < _player.PickupRadius)
-            _isMagnetized = true;
-    }
+        if (!_isMagnetized)
+        {
+            if (Vector2.Distance(transform.position, _playerTransform.position) < _pickupRadius)
+                _isMagnetized = true;
+            return;
+        }
 
-    private void FixedUpdate()
-    {
-        if (!_isMagnetized || _playerTransform == null) return;
-
-        Vector2 newPos = Vector2.MoveTowards(
-            _rb.position,
+        transform.position = Vector2.MoveTowards(
+            transform.position,
             _playerTransform.position,
-            MagnetSpeed * Time.fixedDeltaTime
+            _magnetSpeed * Time.deltaTime
         );
-        _rb.MovePosition(newPos);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag(Tags.Player)) return;
-        OnPickup();
+        OnPickup(other.GetComponent<PlayerController>());
     }
 
-    public void OnPickup()
+    public void OnPickup(PlayerController player)
     {
-        _player?.AddExp(_expAmount);
+        player.AddExp(_expAmount);
         PickupManager.Instance.Return(this);
     }
 }

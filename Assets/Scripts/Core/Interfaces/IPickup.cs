@@ -1,4 +1,4 @@
 public interface IPickup
 {
-    void OnPickup();
+    void OnPickup(PlayerController player);
 }

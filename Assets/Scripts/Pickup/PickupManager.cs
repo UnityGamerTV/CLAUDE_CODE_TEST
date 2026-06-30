@@ -36,7 +36,7 @@ public class PickupManager : Singleton<PickupManager>
     {
         if (_playerTransform == null) return;
         ExpGemController gem = _pool.Get();
-        gem.Init(pos, expAmount, _playerTransform, _playerController);
+        gem.Init(pos, expAmount, _playerTransform, _playerController.PickupRadius);
     }
 
     public void Return(ExpGemController gem) => _pool.Release(gem);

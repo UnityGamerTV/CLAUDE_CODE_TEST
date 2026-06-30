@@ -21,12 +21,16 @@ public class PlayerController : MonoBehaviour, IDamageable
     private int   _animFrame;
     private float _animTimer;
 
+    private int _statHpLevel;
+    private int _statSpeedLevel;
+    private int _statRadiusLevel;
+
     public PlayerWeapons Weapons      => _weapons;
-    public int           MaxHP        => _data.MaxHp;
+    public int           MaxHP        => _data.MaxHp + 20 * _statHpLevel;
     public int           CurrentHP    => _currentHp;
     public bool          IsAlive      => _currentHp > 0;
-    public float         MoveSpeed    => _data.MoveSpeed;
-    public float         PickupRadius => _data.PickupRadius;
+    public float         MoveSpeed    => _data.MoveSpeed * (1f + 0.10f * _statSpeedLevel);
+    public float         PickupRadius => _data.PickupRadius * (1f + 0.30f * _statRadiusLevel);
     private int _currentLevel    = 1;
     private int _currentLevelExp = 0;
 
@@ -37,16 +41,29 @@ public class PlayerController : MonoBehaviour, IDamageable
     public void AddExp(int amount)
     {
         _currentLevelExp += amount;
+        bool leveledUp = false;
         while (_currentLevelExp >= GetExpToNext(_currentLevel))
         {
             _currentLevelExp -= GetExpToNext(_currentLevel);
             _currentLevel++;
-            Debug.Log($"[EXP] Level {_currentLevel}");
-            // TODO: §6 GameManager.ChangeState(GameState.LevelUpPaused)
+            leveledUp = true;
         }
+        if (leveledUp)
+            GameManager.Instance.ChangeState(GameState.LevelUpPaused);
     }
 
-    public void ApplyStat(StatKind type, float amount)  { }
+    public void ApplyStat(StatKind type, float amount)
+    {
+        switch (type)
+        {
+            case StatKind.MaxHP:
+                _statHpLevel++;
+                _currentHp = Mathf.Min(_currentHp + (int)amount, MaxHP);
+                break;
+            case StatKind.MoveSpeed:    _statSpeedLevel++;  break;
+            case StatKind.PickupRadius: _statRadiusLevel++; break;
+        }
+    }
 
     private static int GetExpToNext(int level) => level switch
     {
@@ -132,7 +149,7 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     private void FixedUpdate()
     {
-        _rb.linearVelocity = _moveInput * _data.MoveSpeed;
+        _rb.linearVelocity = _moveInput * MoveSpeed;
     }
 
     private void OnTriggerStay2D(Collider2D other)
@@ -168,5 +185,5 @@ public class PlayerController : MonoBehaviour, IDamageable
         _sr.color = Color.white;
     }
 
-    private void OnCardSelected(int index) { }
+    private void OnCardSelected(int index) => LevelUpPanel.Instance?.Select(index);
 }

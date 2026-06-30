@@ -8,8 +8,6 @@ public class PlayerWeapons : MonoBehaviour
     private void Start()
     {
         AddWeapon(WeaponKind.Knife);
-        AddWeapon(WeaponKind.Axe);
-        AddWeapon(WeaponKind.Spear);
     }
 
     private void Update()

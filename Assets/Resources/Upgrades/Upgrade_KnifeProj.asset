@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2d7cf60f23e5ab47af5521eea157175, type: 3}
+  m_Name: Upgrade_KnifeProj
+  m_EditorClassIdentifier: 
+  _category: 1
+  _displayName: "\uB2E8\uAC80 \uBC1C\uC0AC\uCCB4 +1"
+  _description: "\uB2E8\uAC80 \uBC1C\uC0AC\uCCB4\uAC00 1\uAC1C \uCD94\uAC00\uB429\uB2C8\uB2E4."
+  _icon: {fileID: 21300000, guid: 8e9b0e921452c1f498281751a13012bb, type: 3}
+  _targetWeapon: 0
+  _weaponUpgradeType: 2
+  _statType: 0
+  _amount: 1

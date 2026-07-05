@@ -11,6 +11,10 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float _hitFlashDuration      = 0.1f;
     [SerializeField] private float _animInterval          = 0.2f;
     [SerializeField] private int   _contactDamage         = 1;
+    [SerializeField] private int   _hpPerLevel            = 20;
+    [SerializeField] private float _moveSpeedBuffRate     = 0.10f;
+    [SerializeField] private float _pickupRadiusBuffRate  = 0.30f;
+    [SerializeField] private int[] _expToNextTable        = { 5, 7, 10, 13, 15 };
 
     public int   MaxHp                 => _maxHp;
     public float MoveSpeed             => _moveSpeed;
@@ -20,4 +24,8 @@ public class PlayerData : ScriptableObject
     public float HitFlashDuration      => _hitFlashDuration;
     public float AnimInterval          => _animInterval;
     public int   ContactDamage         => _contactDamage;
+    public int   HpPerLevel            => _hpPerLevel;
+    public float MoveSpeedBuffRate     => _moveSpeedBuffRate;
+    public float PickupRadiusBuffRate  => _pickupRadiusBuffRate;
+    public int[] ExpToNextTable        => _expToNextTable;
 }

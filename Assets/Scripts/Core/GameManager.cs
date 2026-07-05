@@ -11,6 +11,8 @@ public class GameManager : Singleton<GameManager>
     public GameState State { get; private set; }
     public bool IsPaused { get; private set; }
     public float ElapsedTime { get; private set; }
+    public float GameDuration => _gameDuration;
+    public int KillCount { get; private set; }
 
     protected override void Awake()
     {
@@ -47,6 +49,12 @@ public class GameManager : Singleton<GameManager>
         IsPaused = false;
         Time.timeScale = next == GameState.LevelUpPaused ? 0f : 1f;
         OnStateChanged?.Invoke(next);
+    }
+
+    public void AddKill()
+    {
+        if (State != GameState.Playing) return;
+        KillCount++;
     }
 
     public void TogglePause()

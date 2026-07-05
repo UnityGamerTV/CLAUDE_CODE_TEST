@@ -25,11 +25,8 @@ public class PickupManager : Singleton<PickupManager>
     private void Start()
     {
         var go = GameObject.FindWithTag(Tags.Player);
-        if (go != null)
-        {
-            _playerTransform  = go.transform;
-            _playerController = go.GetComponent<PlayerController>();
-        }
+        if (go != null && go.TryGetComponent(out _playerController))
+            _playerTransform = go.transform;
     }
 
     public void Spawn(Vector2 pos, int expAmount)

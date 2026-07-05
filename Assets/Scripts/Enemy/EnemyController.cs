@@ -115,6 +115,7 @@ public class EnemyController : MonoBehaviour, IDamageable
     {
         for (int i = 0; i < _data.DropExp; i++)
             PickupManager.Instance.Spawn(transform.position, 1);
+        GameManager.Instance.AddKill();
         EnemySpawner.Instance.Return(this);
     }
 

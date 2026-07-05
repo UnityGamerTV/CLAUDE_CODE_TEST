@@ -6,7 +6,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour, IDamageable
 {
     [SerializeField] private PlayerData _data;
-    [SerializeField] private Sprite[]   _sprites;  // length 2
+    [SerializeField] private Sprite[]   _sprites;
 
     private PlayerWeapons  _weapons;
     private Rigidbody2D    _rb;
@@ -26,11 +26,11 @@ public class PlayerController : MonoBehaviour, IDamageable
     private int _statRadiusLevel;
 
     public PlayerWeapons Weapons      => _weapons;
-    public int           MaxHP        => _data.MaxHp + 20 * _statHpLevel;
+    public int           MaxHP        => _data.MaxHp + _data.HpPerLevel * _statHpLevel;
     public int           CurrentHP    => _currentHp;
     public bool          IsAlive      => _currentHp > 0;
-    public float         MoveSpeed    => _data.MoveSpeed * (1f + 0.10f * _statSpeedLevel);
-    public float         PickupRadius => _data.PickupRadius * (1f + 0.30f * _statRadiusLevel);
+    public float         MoveSpeed    => _data.MoveSpeed * (1f + _data.MoveSpeedBuffRate * _statSpeedLevel);
+    public float         PickupRadius => _data.PickupRadius * (1f + _data.PickupRadiusBuffRate * _statRadiusLevel);
     private int _currentLevel    = 1;
     private int _currentLevelExp = 0;
 
@@ -65,15 +65,11 @@ public class PlayerController : MonoBehaviour, IDamageable
         }
     }
 
-    private static int GetExpToNext(int level) => level switch
+    private int GetExpToNext(int level)
     {
-        1 => 5,
-        2 => 7,
-        3 => 10,
-        4 => 13,
-        5 => 15,
-        _ => 5 * level - 10
-    };
+        var table = _data.ExpToNextTable;
+        return level >= 1 && level <= table.Length ? table[level - 1] : 5 * level - 10;
+    }
 
     private void Awake()
     {

@@ -39,7 +39,8 @@ public class ExpGemController : MonoBehaviour, IPickup
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag(Tags.Player)) return;
-        OnPickup(other.GetComponent<PlayerController>());
+        if (other.TryGetComponent<PlayerController>(out var player))
+            OnPickup(player);
     }
 
     public void OnPickup(PlayerController player)

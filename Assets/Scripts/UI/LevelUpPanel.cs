@@ -17,11 +17,11 @@ public class LevelUpPanel : Singleton<LevelUpPanel>
     private void Start()
     {
         var go = GameObject.FindWithTag(Tags.Player);
-        if (go != null) _player = go.GetComponent<PlayerController>();
+        if (go != null) go.TryGetComponent(out _player);
         GameManager.Instance.OnStateChanged += OnStateChanged;
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         if (GameManager.Instance != null)
             GameManager.Instance.OnStateChanged -= OnStateChanged;

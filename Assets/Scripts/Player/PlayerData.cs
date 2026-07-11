@@ -15,6 +15,8 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float _moveSpeedBuffRate     = 0.10f;
     [SerializeField] private float _pickupRadiusBuffRate  = 0.30f;
     [SerializeField] private int[] _expToNextTable        = { 5, 7, 10, 13, 15 };
+    [SerializeField] private int   _expToNextFormulaScale  = 5;
+    [SerializeField] private int   _expToNextFormulaOffset = -10;
 
     public int   MaxHp                 => _maxHp;
     public float MoveSpeed             => _moveSpeed;
@@ -28,4 +30,6 @@ public class PlayerData : ScriptableObject
     public float MoveSpeedBuffRate     => _moveSpeedBuffRate;
     public float PickupRadiusBuffRate  => _pickupRadiusBuffRate;
     public int[] ExpToNextTable        => _expToNextTable;
+    public int   ExpToNextFormulaScale  => _expToNextFormulaScale;
+    public int   ExpToNextFormulaOffset => _expToNextFormulaOffset;
 }

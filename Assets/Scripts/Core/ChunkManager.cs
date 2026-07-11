@@ -69,7 +69,7 @@ public class ChunkManager : Singleton<ChunkManager>
         {
             _pool.Release(_active[coord]);
             _active.Remove(coord);
-        }
+    }
     }
 
     private Vector2Int WorldToChunk(Vector3 worldPos)

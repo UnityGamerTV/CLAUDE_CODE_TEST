@@ -68,7 +68,9 @@ public class PlayerController : MonoBehaviour, IDamageable
     private int GetExpToNext(int level)
     {
         var table = _data.ExpToNextTable;
-        return level >= 1 && level <= table.Length ? table[level - 1] : 5 * level - 10;
+        return level >= 1 && level <= table.Length
+            ? table[level - 1]
+            : _data.ExpToNextFormulaScale * level + _data.ExpToNextFormulaOffset;
     }
 
     private void Awake()

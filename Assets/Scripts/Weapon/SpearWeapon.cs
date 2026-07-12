@@ -11,8 +11,9 @@ public class SpearWeapon : IWeapon
 
     private float _cooldownTimer;
 
-    public WeaponData Data  => _data;
-    public int        Level => 1;
+    public WeaponData Data          => _data;
+    public int        Level         => 1;
+    public int        CurrentDamage => _data.Damage;
 
     public SpearWeapon(WeaponData data, Transform origin)
     {

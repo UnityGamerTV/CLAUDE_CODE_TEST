@@ -11,8 +11,9 @@ public class AxeWeapon : IWeapon
     private int _cooldownStacks;
     private int _projectileStacks;
 
-    public WeaponData Data  => _data;
-    public int        Level => 1 + _damageStacks + _cooldownStacks + _projectileStacks;
+    public WeaponData Data          => _data;
+    public int        Level         => 1 + _damageStacks + _cooldownStacks + _projectileStacks;
+    public int        CurrentDamage => GetDamage();
 
     public AxeWeapon(WeaponData data, Transform origin)
     {

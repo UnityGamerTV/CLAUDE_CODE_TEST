@@ -14,8 +14,9 @@ public class KnifeWeapon : IWeapon
     private int   _projectileStacks;
     private float _cooldownTimer;
 
-    public WeaponData Data  => _data;
-    public int        Level => 1 + _damageStacks + _cooldownStacks + _projectileStacks;
+    public WeaponData Data          => _data;
+    public int        Level         => 1 + _damageStacks + _cooldownStacks + _projectileStacks;
+    public int        CurrentDamage => Mathf.RoundToInt(_data.Damage * (1f + _data.UpgradeDamageRate * _damageStacks));
 
     public KnifeWeapon(WeaponData data, Transform origin)
     {
@@ -78,7 +79,7 @@ public class KnifeWeapon : IWeapon
         }
 
         Vector2 dir    = ((Vector2)(nearest.position - _origin.position)).normalized;
-        int     damage = Mathf.RoundToInt(_data.Damage * (1f + _data.UpgradeDamageRate * _damageStacks));
+        int     damage = CurrentDamage;
         Sprite  sprite = _data.StageSprites[Level <= 2 ? 0 : Level <= 4 ? 1 : 2];
         int     count  = _data.ProjectileCount + _projectileStacks;
 

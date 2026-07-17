@@ -83,10 +83,16 @@ public class KnifeWeapon : IWeapon
         Sprite  sprite = _data.StageSprites[Level <= 2 ? 0 : Level <= 4 ? 1 : 2];
         int     count  = _data.ProjectileCount + _projectileStacks;
 
+        Vector2 perp        = new Vector2(-dir.y, dir.x);
+        float   startOffset = -_data.ProjectileSpreadOffset * (count - 1) / 2f;
+
         for (int i = 0; i < count; i++)
         {
+            Vector2 spawnOffset = perp * (startOffset + _data.ProjectileSpreadOffset * i);
+            Vector3 spawnPos    = _origin.position + (Vector3)spawnOffset;
+
             var proj = _pool.Get();
-            proj.transform.position = _origin.position;
+            proj.transform.position = spawnPos;
             proj.Launch(dir, _data.ProjectileSpeed, damage, sprite, _data.ProjectileLifetime);
         }
         return true;

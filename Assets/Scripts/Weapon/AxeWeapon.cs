@@ -8,11 +8,10 @@ public class AxeWeapon : IWeapon
     private readonly List<AxeOrbit> _orbits = new();
 
     private int _damageStacks;
-    private int _cooldownStacks;
     private int _projectileStacks;
 
     public WeaponData Data          => _data;
-    public int        Level         => 1 + _damageStacks + _cooldownStacks + _projectileStacks;
+    public int        Level         => 1 + _damageStacks + _projectileStacks;
     public int        CurrentDamage => GetDamage();
 
     public AxeWeapon(WeaponData data, Transform origin)
@@ -39,21 +38,13 @@ public class AxeWeapon : IWeapon
                 _damageStacks++;
                 foreach (var o in _orbits) o.UpdateSprite(Level);
                 break;
-            case WeaponUpgradeType.Cooldown:
-                _cooldownStacks++;
-                break;
-            case WeaponUpgradeType.ExtraProjectile:
-                _projectileStacks++;
-                SpawnOrbits(1);
-                break;
         }
     }
 
     public int GetDamage() =>
         Mathf.RoundToInt(_data.Damage * (1f + _data.UpgradeDamageRate * _damageStacks));
 
-    public float GetHitCooldown() =>
-        Mathf.Max(_data.CooldownFloor, _data.Cooldown * (1f - _data.UpgradeCooldownRate * _cooldownStacks));
+    public float GetHitCooldown() => _data.Cooldown;
 
     private void SpawnOrbits(int count)
     {

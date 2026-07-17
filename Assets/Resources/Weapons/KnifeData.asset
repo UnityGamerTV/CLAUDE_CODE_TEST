@@ -19,9 +19,16 @@ MonoBehaviour:
   _projectileCount: 1
   _projectileSpeed: 21.9
   _projectileLifetime: 2
+  _projectileSpreadOffset: 0.3
   _upgradeDamageRate: 0.2
   _upgradeCooldownRate: 0.15
   _cooldownFloor: 0.15
+  _pivotAngularSpeed: 0
+  _selfSpinSpeed: 0
+  _orbitRadius: 0
+  _orbitDuration: 0
+  _orbitAngularSpeed: 0
+  _homingTurnRate: 0
   _prefab: {fileID: 6717343789109054351, guid: 519da7f27bad5c64b8eb6d0fcfd3093f, type: 3}
   _stageSprites:
   - {fileID: 21300000, guid: c2d495205a0e9f2458dfb099b018298e, type: 3}

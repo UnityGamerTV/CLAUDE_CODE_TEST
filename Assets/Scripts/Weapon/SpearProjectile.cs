@@ -112,7 +112,8 @@ public class SpearProjectile : MonoBehaviour
 
     private void FaceTarget()
     {
-        Vector2 dir = _target != null
+        bool targetValid = _target != null && _targetDamageable != null && _targetDamageable.IsAlive;
+        Vector2 dir = targetValid
             ? ((Vector2)(_target.position - transform.position)).normalized
             : _rb.linearVelocity.normalized;
         if (dir == Vector2.zero) return;

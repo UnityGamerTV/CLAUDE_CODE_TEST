@@ -14,26 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _waves:
   - _startTime: 0
-    _interval: 3
-    _maxCount: 6
+    _interval: 1.5
+    _maxCount: 12
     _enemyPool:
     - {fileID: 11400000, guid: edb86a24e5a24874ea8d6c4fd7d635be, type: 2}
   - _startTime: 30
-    _interval: 2.5
-    _maxCount: 10
+    _interval: 1
+    _maxCount: 20
     _enemyPool:
     - {fileID: 11400000, guid: edb86a24e5a24874ea8d6c4fd7d635be, type: 2}
     - {fileID: 11400000, guid: 548ef2fb1f9e00a45ac5227ee67a5efe, type: 2}
   - _startTime: 75
-    _interval: 2
-    _maxCount: 15
+    _interval: 0.7
+    _maxCount: 35
     _enemyPool:
     - {fileID: 11400000, guid: edb86a24e5a24874ea8d6c4fd7d635be, type: 2}
     - {fileID: 11400000, guid: 548ef2fb1f9e00a45ac5227ee67a5efe, type: 2}
     - {fileID: 11400000, guid: 24abaedb289d24c4899905c5dd9a1d1f, type: 2}
   - _startTime: 120
-    _interval: 1.5
-    _maxCount: 20
+    _interval: 0.6
+    _maxCount: 45
     _enemyPool:
     - {fileID: 11400000, guid: edb86a24e5a24874ea8d6c4fd7d635be, type: 2}
     - {fileID: 11400000, guid: 548ef2fb1f9e00a45ac5227ee67a5efe, type: 2}

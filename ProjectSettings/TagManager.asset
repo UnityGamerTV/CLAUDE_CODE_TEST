@@ -18,8 +18,8 @@ TagManager:
   - Pickup
   - Wall
   - PlayerProjectile
-  - 
-  - 
+  - Boss
+  - EnemyProjectile
   - 
   - 
   - 

@@ -84,6 +84,15 @@ public class EnemySpawner : Singleton<EnemySpawner>
         _pool.Release(enemy);
     }
 
+    public EnemyController SpawnAt(EnemyData data, Vector2 position)
+    {
+        EnemyController enemy = _pool.Get();
+        enemy.transform.position = position;
+        enemy.Init(data, _playerTransform, _player);
+        _activeEnemies.Add(enemy);
+        return enemy;
+    }
+
     private void SpawnEnemy()
     {
         var pool  = GetCurrentWave(GameManager.Instance.ElapsedTime).EnemyPool;

@@ -6,7 +6,8 @@ public class GameManager : Singleton<GameManager>
 {
     [SerializeField] private float _gameDuration = 180f;
 
-    public event Action<GameState> OnStateChanged;
+    public event Action<GameState>    OnStateChanged;
+    public event Action<IDamageable>  OnBossSpawned;
 
     public GameState State { get; private set; }
     public bool IsPaused { get; private set; }
@@ -56,6 +57,8 @@ public class GameManager : Singleton<GameManager>
         if (State != GameState.Playing) return;
         KillCount++;
     }
+
+    public void NotifyBossSpawned(IDamageable boss) => OnBossSpawned?.Invoke(boss);
 
     public void TogglePause()
     {

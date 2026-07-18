@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04f069bb7c8485d43a70f19f8d6b2628, type: 3}
+  m_Name: GhostData
+  m_EditorClassIdentifier: 
+  _maxHP: 20
+  _moveSpeed: 3.1
+  _attackPower: 8
+  _dropExp: 0
+  _sprites:
+  - {fileID: 4448715427215634006, guid: bf530045f2840e64580ff1a3e65db02e, type: 3}
+  - {fileID: -5371487250077298216, guid: bf530045f2840e64580ff1a3e65db02e, type: 3}
+  _animInterval: 0.2
+  _contactDamageInterval: 0.5
+  _hitFlashDuration: 0.1

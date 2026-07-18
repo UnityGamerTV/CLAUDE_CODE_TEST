@@ -17,9 +17,10 @@ public class EnemyController : MonoBehaviour, IDamageable
     private float   _animTimer;
     private Vector2 _moveDir;
 
-    public int  MaxHP     => _data != null ? _data.MaxHP : 0;
-    public int  CurrentHP => _currentHp;
-    public bool IsAlive   => _currentHp > 0;
+    public int       MaxHP     => _data != null ? _data.MaxHP : 0;
+    public int       CurrentHP => _currentHp;
+    public bool      IsAlive   => _currentHp > 0;
+    public EnemyData Data      => _data;
 
     private void Awake()
     {

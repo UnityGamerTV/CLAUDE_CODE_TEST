@@ -70,5 +70,21 @@ public class WaveDebuggerWindow : EditorWindow
             if (GUILayout.Button(label, GUILayout.Height(30)))
                 UpgradeService.Apply(upgrade, _player);
         }
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Boss", EditorStyles.boldLabel);
+
+        if (BossSpawner.Instance == null)
+        {
+            EditorGUILayout.HelpBox("BossSpawner.Instance를 찾는 중입니다...", MessageType.Info);
+        }
+        else if (BossSpawner.Instance.IsSpawned)
+        {
+            EditorGUILayout.HelpBox("보스가 이미 스폰되었습니다.", MessageType.Info);
+        }
+        else if (GUILayout.Button("Spawn Boss", GUILayout.Height(30)))
+        {
+            BossSpawner.Instance.ForceSpawn();
+        }
     }
 }

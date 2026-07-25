@@ -33,7 +33,7 @@ public class EnemySpawner : Singleton<EnemySpawner>
         if (playerGo != null)
         {
             _playerTransform = playerGo.transform;
-            _player          = playerGo.GetComponent<IDamageable>();
+            playerGo.TryGetComponent(out _player);
         }
     }
 

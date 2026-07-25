@@ -32,7 +32,7 @@ public class GameManager : Singleton<GameManager>
             if (State == GameState.Title)
                 ChangeState(GameState.Playing);
             else if (State == GameState.GameOver || State == GameState.Clear)
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                Restart();
         }
 
         if (State == GameState.Playing && !IsPaused)
@@ -64,5 +64,10 @@ public class GameManager : Singleton<GameManager>
     {
         IsPaused = !IsPaused;
         Time.timeScale = IsPaused ? 0f : 1f;
+    }
+
+    public void Restart()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

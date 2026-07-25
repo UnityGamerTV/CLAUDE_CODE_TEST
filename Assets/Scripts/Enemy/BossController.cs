@@ -57,7 +57,7 @@ public class BossController : MonoBehaviour, IDamageable
         if (playerGo != null)
         {
             _playerTransform = playerGo.transform;
-            _player          = playerGo.GetComponent<IDamageable>();
+            playerGo.TryGetComponent(out _player);
         }
 
         _currentHp   = _necData.MaxHP;

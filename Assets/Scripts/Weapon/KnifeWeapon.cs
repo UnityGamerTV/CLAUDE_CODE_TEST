@@ -95,6 +95,7 @@ public class KnifeWeapon : IWeapon
             proj.transform.position = spawnPos;
             proj.Launch(dir, _data.ProjectileSpeed, damage, sprite, _data.ProjectileLifetime);
         }
+        SoundManager.Instance?.PlayFireSfx();
         return true;
     }
 

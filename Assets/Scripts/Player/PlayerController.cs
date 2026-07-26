@@ -169,6 +169,7 @@ public class PlayerController : MonoBehaviour, IDamageable
         _isInvincible    = true;
         _invincibleTimer = _data.InvincibleTime;
 
+        SoundManager.Instance?.PlayImpactSfx();
         StartCoroutine(HitFlashRoutine());
         CameraShaker.Instance?.ShakeOnce();
 

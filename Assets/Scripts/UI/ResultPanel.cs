@@ -24,6 +24,11 @@ public class ResultPanel : Singleton<ResultPanel>
     {
         var go = GameObject.FindWithTag(Tags.Player);
         if (go != null) go.TryGetComponent(out _player);
+    }
+
+    private void OnEnable()
+    {
+        if (GameManager.Instance == null) return;
         GameManager.Instance.OnStateChanged += OnStateChanged;
     }
 

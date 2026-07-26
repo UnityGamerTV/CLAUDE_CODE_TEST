@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+[DefaultExecutionOrder(-100)]
 public class GameManager : Singleton<GameManager>
 {
     [SerializeField] private float _gameDuration = 180f;

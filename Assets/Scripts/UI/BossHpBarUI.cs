@@ -23,7 +23,7 @@ public class BossHpBarUI : MonoBehaviour
         _rect.anchoredPosition = _hiddenPos;
     }
 
-    private void Start()
+    private void OnEnable()
     {
         if (GameManager.Instance == null) return;
         GameManager.Instance.OnBossSpawned  += OnBossSpawned;

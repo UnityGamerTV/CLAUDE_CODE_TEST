@@ -1,35 +1,41 @@
-using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
 
-[RequireComponent(typeof(Camera))]
+[RequireComponent(typeof(CinemachineImpulseSource))]
 public class CameraShaker : Singleton<CameraShaker>
 {
-    [SerializeField] private float _shakeDuration  = 0.15f;
-    [SerializeField] private float _shakeMagnitude = 0.1f;
+    [SerializeField] private float _hitForce            = 0.35f;
+    [SerializeField] private float _bossForceMultiplier  = 3f;
 
-    private Coroutine _shakeCoroutine;
+    private CinemachineImpulseSource _impulseSource;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        if (!TryGetComponent(out _impulseSource)) Debug.LogError("[CameraShaker] Missing CinemachineImpulseSource", this);
+    }
+
+    private void OnEnable()
+    {
+        if (GameManager.Instance == null) return;
+        GameManager.Instance.OnBossSpawned += OnBossSpawned;
+    }
+
+    private void OnDisable()
+    {
+        if (GameManager.Instance == null) return;
+        GameManager.Instance.OnBossSpawned -= OnBossSpawned;
+    }
 
     public void ShakeOnce()
     {
-        if (_shakeCoroutine != null) StopCoroutine(_shakeCoroutine);
-        _shakeCoroutine = StartCoroutine(ShakeRoutine());
+        _impulseSource.GenerateImpulseWithForce(_hitForce);
     }
 
-    private IEnumerator ShakeRoutine()
+    public void ShakeBoss()
     {
-        Vector3 origin  = transform.localPosition;
-        float   elapsed = 0f;
-
-        while (elapsed < _shakeDuration)
-        {
-            float t = 1f - elapsed / _shakeDuration;
-            transform.localPosition = origin
-                + (Vector3)(Random.insideUnitCircle * _shakeMagnitude * t);
-            elapsed += Time.unscaledDeltaTime;
-            yield return null;
-        }
-
-        transform.localPosition = origin;
-        _shakeCoroutine = null;
+        _impulseSource.GenerateImpulseWithForce(_hitForce * _bossForceMultiplier);
     }
+
+    private void OnBossSpawned(IDamageable boss) => ShakeBoss();
 }

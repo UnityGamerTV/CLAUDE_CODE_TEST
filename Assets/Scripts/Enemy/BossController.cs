@@ -136,6 +136,7 @@ public class BossController : MonoBehaviour, IDamageable
         var     proj = _boltPool.Get();
         proj.transform.position = transform.position;
         proj.Launch(dir, _bossData.BoltSpeed, _bossData.BoltDamage, _bossData.BoltSprite, _bossData.BoltLifetime);
+        SoundManager.Instance?.PlayBossFireSfx();
     }
 
     private void TickSummon()

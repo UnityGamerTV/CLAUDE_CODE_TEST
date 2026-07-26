@@ -46,6 +46,7 @@ public class ExpGemController : MonoBehaviour, IPickup
     public void OnPickup(PlayerController player)
     {
         player.AddExp(_expAmount);
+        SoundManager.Instance?.PlayPickupSfx();
         PickupManager.Instance.Return(this);
     }
 }

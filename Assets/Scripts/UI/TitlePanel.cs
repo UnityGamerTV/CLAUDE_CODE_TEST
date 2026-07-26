@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // GameManager.Awake가 다른 오브젝트 Awake보다 먼저 OnStateChanged(Title)를 발행할 수 있고
-// 구독은 Start에서 이뤄지므로 최초 이벤트를 놓칠 수 있다.
+// 구독은 OnEnable에서 이뤄지므로(전체 Awake 이후 실행) 최초 이벤트를 놓칠 수 있다.
 // 그래서 Awake에서 기본으로 켜두고, OnStateChanged는 "끄는 용도"로만 쓴다.
 public class TitlePanel : MonoBehaviour
 {
@@ -12,8 +12,9 @@ public class TitlePanel : MonoBehaviour
         _panelRoot.SetActive(true);
     }
 
-    private void Start()
+    private void OnEnable()
     {
+        if (GameManager.Instance == null) return;
         GameManager.Instance.OnStateChanged += OnStateChanged;
     }
 

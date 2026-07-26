@@ -67,6 +67,7 @@ public class SpearWeapon : IWeapon
         proj.transform.position = _origin.position;
         proj.Launch(_origin, nearest, _data.ProjectileSpeed, _data.Damage,
                     _data.StageSprites[0], _data.ProjectileLifetime);
+        SoundManager.Instance?.PlayFireSfx();
         return true;
     }
 

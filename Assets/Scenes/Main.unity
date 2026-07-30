@@ -1157,7 +1157,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85936c08ce20f19429bf048c48d8650b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hitForce: 0.2
+  _hitForce: 0.35
   _bossForceMultiplier: 3
 --- !u!114 &519420034
 MonoBehaviour:
@@ -2482,6 +2482,7 @@ MonoBehaviour:
   _levelupClip: {fileID: 8300000, guid: 4bba001117261a04e94fd00fa760aa9f, type: 3}
   _gameoverClip: {fileID: 8300000, guid: e1a86a851e80688479044ba82dd628cd, type: 3}
   _clearClip: {fileID: 8300000, guid: 49ceed033fa30d2419c763ad8e605515, type: 3}
+  _combatSfxVolumeScale: 2
 --- !u!1 &992670796
 GameObject:
   m_ObjectHideFlags: 0
